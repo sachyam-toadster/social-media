@@ -8,19 +8,15 @@ from sqlalchemy.orm import Session
 from .database import SessionLocal
 from . import models
 
-# ======================
-# JWT CONFIG
-# ======================
-SECRET_KEY = "super-secret-key"   # later move to .env
+
+SECRET_KEY = "super-secret-key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
 
-# ======================
-# DATABASE DEPENDENCY
-# ======================
+
 def get_db():
     db = SessionLocal()
     try:
@@ -29,9 +25,6 @@ def get_db():
         db.close()
 
 
-# ======================
-# CREATE TOKEN
-# ======================
 def create_access_token(data: dict):
     to_encode = data.copy()
     expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -39,9 +32,6 @@ def create_access_token(data: dict):
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
 
-# ======================
-# GET CURRENT USER
-# ======================
 def get_current_user(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
