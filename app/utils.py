@@ -6,7 +6,7 @@ pwd_context = CryptContext(
 )
 
 def hash_password(password: str) -> str:
-    # bcrypt max input is 72 bytes
+
     safe_password = password.encode("utf-8")[:72]
     return pwd_context.hash(safe_password)
 
